@@ -12,7 +12,7 @@
 2. Enter `qsc-katie-chester/ado-agent-tools` and wait for the download.
 3. Note the folder where the app saved it; it is shown in the repo details.
 
-No luck? Install Git (`winget install --id Git.Git -e` in PowerShell) and run:
+**No luck?** Install Git (`winget install --id Git.Git -e` in PowerShell) and run:
 `git clone https://github.com/qsc-katie-chester/ado-agent-tools.git`
 
 ## Step 3: Open the repo and pick an agent
@@ -69,6 +69,9 @@ This is Salesforce's official connector. It lets the agent read Salesforce using
    ```
    sf org login web --alias QA --instance-url https://qsc--qa.sandbox.my.salesforce.com
    ```
+If you get an **authentication error**, then return to PowerShell and input: `$env:NODE_OPTIONS = "--use-system-ca"`. 
+(Nothing will appear after you press Enter. That is normal.) Then **repeat step #4** again.
+
 5. Repeat step 4 for each other org you were told to use. Change the word after `--alias` and the web address. For production, ask Katie first:
    ```
    sf org login web --alias PROD --instance-url https://qsc.my.salesforce.com
